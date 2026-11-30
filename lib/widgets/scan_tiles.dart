@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_scan/providers/scan_list_provider.dart';
+import 'package:qr_scan/utils/utils.dart';
 
 class ScanTiles extends StatelessWidget {
   final String tipus;
@@ -40,7 +41,9 @@ class ScanTiles extends StatelessWidget {
             Icons.keyboard_arrow_right,
             color: Colors.grey
           ),
-          onTap: () {},
+          onTap: () {
+            launchUrl(context, scans[index]);
+          },
         ),
       )
     );
