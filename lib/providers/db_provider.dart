@@ -88,9 +88,17 @@ class DBProvider {
     return res;
   }
 
-  // TODO: getScanByType(String type) => Llista de ScanModel
+  Future<List<ScanModel>> getScanByType(String type) async {
+    final db = await database;
+    final res = await db.query('Scans', where: 'tipus = ?', whereArgs: [type]);
+    return res.isNotEmpty ? res.map((e) => ScanModel.fromMap(e)).toList() : [];
+  }
 
-  // TODO: deleteScan(int id) => int
+  Future<int> deleteScan(int id) async {
+    final db = await database;
+    final res = await db.delete('Scans', where: 'id = ?', whereArgs: [id]);
+    return res;
+  }
 
   Future<int> deleteAllScans() async {
     final db = await database;
